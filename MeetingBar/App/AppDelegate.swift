@@ -175,6 +175,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, @preconcurrency UNUserNotifi
                 statusBarItem.dismiss(event: event)
             case NotificationEventTimeAction.untilStart.rawValue:
                 await snoozeEventNotification(event, NotificationEventTimeAction.untilStart)
+            case NotificationEventTimeAction.oneMinuteLater.rawValue:
+                await snoozeEventNotification(event, NotificationEventTimeAction.oneMinuteLater)
             case NotificationEventTimeAction.fiveMinuteLater.rawValue:
                 await snoozeEventNotification(event, NotificationEventTimeAction.fiveMinuteLater)
             case NotificationEventTimeAction.tenMinuteLater.rawValue:

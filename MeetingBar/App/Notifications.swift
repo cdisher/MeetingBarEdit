@@ -48,6 +48,13 @@ private struct EventFP: Equatable {
         options: .foreground
     )
 
+    let snooze1Min = UNNotificationAction(
+        identifier: NotificationEventTimeAction.oneMinuteLater.rawValue,
+        title: "notifications_snooze_for".loco(
+            String(NotificationEventTimeAction.oneMinuteLater.durationInMins)),
+        options: .foreground
+    )
+
     let snooze5Min = UNNotificationAction(
         identifier: NotificationEventTimeAction.fiveMinuteLater.rawValue,
         title: "notifications_snooze_for".loco(
@@ -79,7 +86,7 @@ private struct EventFP: Equatable {
     let eventCategory = UNNotificationCategory(
         identifier: "EVENT",
         actions: [
-            acceptAction, dismissAction, snoozeUntilStartTime, snooze5Min, snooze10Min, snooze15Min,
+            acceptAction, dismissAction, snoozeUntilStartTime, snooze1Min, snooze5Min, snooze10Min, snooze15Min,
             snooze30Min
         ],
         intentIdentifiers: [],
@@ -89,7 +96,7 @@ private struct EventFP: Equatable {
 
     let snoozeEventCategory = UNNotificationCategory(
         identifier: "SNOOZE_EVENT",
-        actions: [acceptAction, dismissAction, snooze5Min, snooze10Min, snooze15Min, snooze30Min],
+        actions: [acceptAction, dismissAction, snooze1Min, snooze5Min, snooze10Min, snooze15Min, snooze30Min],
         intentIdentifiers: [],
         hiddenPreviewsBodyPlaceholder: "",
         options: [.customDismissAction, .hiddenPreviewsShowTitle]
