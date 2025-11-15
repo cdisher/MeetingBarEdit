@@ -113,6 +113,7 @@ enum OngoingEventVisibility: String, Defaults.Serializable, Codable, CaseIterabl
 
 enum NotificationEventTimeAction: String, Codable {
     case untilStart = "SNOOZE_UNTIL_START_TIME"
+    case oneMinuteLater = "SNOOZE_FOR_1_MIN"
     case fiveMinuteLater = "SNOOZE_FOR_5_MIN"
     case tenMinuteLater = "SNOOZE_FOR_10_MIN"
     case fifteenMinuteLater = "SNOOZE_FOR_15_MIN"
@@ -122,6 +123,8 @@ enum NotificationEventTimeAction: String, Codable {
         switch self {
         case .untilStart:
             return 0
+        case .oneMinuteLater:
+            return 60
         case .fiveMinuteLater:
             return 300
         case .tenMinuteLater:
